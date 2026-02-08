@@ -1,0 +1,9 @@
+# Compiled output
+poker_console
+*.o
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+
