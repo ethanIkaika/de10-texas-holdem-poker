@@ -1,17 +1,30 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -O2 -std=c11 -Iinclude
 
-SRC = \
+# Console build
+CONSOLE_SRC = \
 	src/main.c \
 	src/poker.c \
 	src/hal_console.c
 
-OUT = poker_console
+# DE10 build
+DE10_SRC = \
+	src/main.c \
+	src/poker.c \
+	src/hal_de10.c \
+	src/lcd.c
 
-all: $(OUT)
+CONSOLE_OUT = poker_console
+DE10_OUT = poker_de10
 
-$(OUT): $(SRC)
-	$(CC) $(CFLAGS) -o $(OUT) $(SRC)
+# Default build
+all: $(CONSOLE_OUT)
+
+$(CONSOLE_OUT): $(CONSOLE_SRC)
+	$(CC) $(CFLAGS) -o $(CONSOLE_OUT) $(CONSOLE_SRC)
+
+$(DE10_OUT): $(DE10_SRC)
+	$(CC) $(CFLAGS) -o $(DE10_OUT) $(DE10_SRC)
 
 clean:
-	rm -f $(OUT)
+	rm -f $(CONSOLE_OUT) $(DE10_OUT)
